@@ -188,3 +188,5 @@ function animate(now){
 requestAnimationFrame(animate);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
 init().catch(err=>{console.error(err);loadingEl.classList.add('hidden');statusEl.textContent='Game started with fallback arena.';});
+const SERVER_URL =
+"https://octagon-mma-3d-multiplayer-server.onrender.com";
