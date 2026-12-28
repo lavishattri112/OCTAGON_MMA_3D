@@ -1,21 +1,12 @@
-OCTAGON MMA — Android/Web prototype
+# OCTAGON MMA 3D — asset-integrated build
+Files: index.html, style.css, game.js
+Assets: fighter.glb and seven supplied animation GLBs.
 
-Files:
-- index.html
-- style.css
-- game.js
-- assets/Character.glb
-- assets/Ring.glb
-- assets/animations/ (your extracted animation files, if present)
+## Run / publish
+Upload the three files and the complete `assets/` folder to the same GitHub Pages repository, preserving names and capitalization. Open the GitHub Pages URL over HTTPS. This uses Three.js modules from jsDelivr, so an internet connection is required.
 
-Run:
-1. Keep the folder structure unchanged.
-2. Upload the complete folder to a static host (GitHub Pages / Netlify) OR run it using a local web server.
-3. Do not open index.html directly as file:// because ES modules and GLB loading require a web server.
-4. The 3D character and arena load from the assets folder.
+## Asset compatibility note
+The supplied fighter rig uses short bone names (Hips, Spine, Chest, LeftUpperArm, etc.). The animation files use Mixamo-style names. `game.js` includes a best-effort name retargeter for the shared major bones. Finger bones and some helper bones are not mapped; animation quality must be checked in the browser. The animation GLBs are loaded separately from `assets/`.
 
-Important limitations:
-- This is a playable visual prototype with movement buttons, basic hit feedback, health bars, timer and pause/restart.
-- The independent animation GLBs are included as assets but are NOT automatically retargeted to Character.glb. The character's skeleton and animation rigs must be checked and retargeted before those clips can play on this model.
-- The opponent currently uses a clone of the same character model.
-- Online multiplayer, career progression, and real motion-captured combat require additional backend and animation integration.
+## Multiplayer
+This build is local single-player versus a local AI-style opponent prototype. It does not claim working online multiplayer. The Render Socket.IO server needs a separate, tested room/state protocol integration before online 1v1 can be called complete.
