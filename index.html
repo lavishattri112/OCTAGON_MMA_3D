@@ -1,20 +1,58 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="theme-color" content="#070a12"><title>OCTAGON MMA 3D</title><link rel="stylesheet" href="style.css"></head>
-<body><div id="game">
-<div id="stage"></div>
-<div id="loading"><div class="brand">OCTAGON <b>MMA</b></div><div class="loader"></div><p id="loadText">Loading fighter and animation assets…</p></div>
-<header id="hud"><div class="fighterHud blue"><b>PLAYER 1</b><span>BLUE CORNER</span><div class="bar"><i id="hp1"></i></div><small>HEALTH <strong id="hp1n">100</strong> · STAMINA <strong id="st1n">100</strong></small></div><div id="clock"><small>ROUND 1 / 3</small><strong id="timer">03:00</strong><button id="pause">Ⅱ</button></div><div class="fighterHud red"><b>OPPONENT</b><span>RED CORNER</span><div class="bar"><i id="hp2"></i></div><small>HEALTH <strong id="hp2n">100</strong> · STAMINA <strong id="st2n">100</strong></small></div></header>
-<div id="message"></div>
-<div id="controls"><div id="stick"><div id="nub"></div></div><div class="actions"><button data-action="block" class="guard">GUARD</button><button data-action="dodge" class="dodge">DODGE</button><button data-action="punch" class="punch">PUNCH</button><button data-action="kick" class="kick">KICK</button><button data-action="combo" class="combo">COMBO</button></div></div>
-<div id="pausePanel" class="panel hidden"><h1>MATCH PAUSED</h1><button id="resume">RESUME</button><button id="restart">RESTART MATCH</button></div>
-<div id="endPanel" class="panel hidden"><h1 id="result">VICTORY</h1><button id="again">REMATCH</button></div>
-<div id="hint">Drag joystick to move · Tap action buttons to fight</div></div>
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#070a12">
+  <title>OCTAGON MMA 3D</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
   }
-}
-</script>
-<script type="module" src="game.js"></script></body></html>
+  </script>
+</head>
+<body>
+  <div id="game">
+    <div id="stage"></div>
+    <div id="status" aria-live="polite"></div>
+    <div id="centerMessage"></div>
+    <div id="loading">
+      <div class="brand">OCTAGON <b>MMA</b></div>
+      <div class="loader"></div>
+      <p id="loadText">Loading fighter and animation assets…</p>
+    </div>
+    <header id="hud">
+      <div class="fighterHud blue">
+        <b>PLAYER 1</b><span>BLUE CORNER</span>
+        <div class="bar"><i id="hp1"></i></div>
+        <small>HEALTH <strong id="hp1n">100</strong> · STAMINA <strong id="st1n">100</strong></small>
+      </div>
+      <div id="clock"><small>ROUND 1 / 3</small><strong id="timer">03:00</strong><button id="pause">Ⅱ</button></div>
+      <div class="fighterHud red">
+        <b>OPPONENT</b><span>RED CORNER</span>
+        <div class="bar"><i id="hp2"></i></div>
+        <small>HEALTH <strong id="hp2n">100</strong> · STAMINA <strong id="st2n">100</strong></small>
+      </div>
+    </header>
+    <div id="message"></div>
+    <div id="controls">
+      <div id="stick"><div id="nub"></div></div>
+      <div class="actions">
+        <button data-action="block" class="guard">GUARD</button>
+        <button data-action="dodge" class="dodge">DODGE</button>
+        <button data-action="punch" class="punch">PUNCH</button>
+        <button data-action="kick" class="kick">KICK</button>
+        <button data-action="combo" class="combo">COMBO</button>
+      </div>
+    </div>
+    <div id="pausePanel" class="panel hidden"><h1>MATCH PAUSED</h1><button id="resume">RESUME</button><button id="restart">RESTART MATCH</button></div>
+    <div id="endPanel" class="panel hidden"><h1 id="result">VICTORY</h1><button id="again">REMATCH</button></div>
+    <div id="hint">Drag joystick to move · Tap action buttons to fight</div>
+  </div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
