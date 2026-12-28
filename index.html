@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#090d16">
+  <title>Octagon MMA — 3D Fight Prototype</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loading"><div class="loader"></div><strong>LOADING OCTAGON</strong><small>Preparing your arena and fighters…</small></div>
+  <div id="game">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">O</span><span>OCTAGON <b>MMA</b></span></div>
+      <div class="top-actions"><span class="live-dot"></span><span>EXHIBITION MATCH</span><button id="pauseBtn" aria-label="Pause">Ⅱ</button></div>
+    </header>
+
+    <section class="hud">
+      <div class="fighter-hud">
+        <div class="fighter-name">PLAYER 1 <small>BLUE CORNER</small></div>
+        <div class="health-track"><div id="playerHealth" class="health-fill blue"></div></div>
+        <div class="hud-meta"><span id="playerHealthText">100</span><span>STAMINA <b id="playerStamina">100</b></span></div>
+      </div>
+      <div class="round-info"><strong id="timer">03:00</strong><small>ROUND 1 / 3</small></div>
+      <div class="fighter-hud right">
+        <div class="fighter-name">OPPONENT <small>RED CORNER</small></div>
+        <div class="health-track"><div id="opponentHealth" class="health-fill red"></div></div>
+        <div class="hud-meta"><span id="opponentHealthText">100</span><span>STAMINA <b>100</b></span></div>
+      </div>
+    </section>
+
+    <div id="stage"></div>
+    <div class="center-message" id="centerMessage">FIGHT!</div>
+    <div class="status" id="status">Loading 3D assets…</div>
+
+    <div class="control-layer">
+      <div class="movement">
+        <div class="move-pad">
+          <button data-move="forward" class="move up">▲</button>
+          <button data-move="left" class="move left">◀</button>
+          <button data-move="back" class="move down">▼</button>
+          <button data-move="right" class="move right">▶</button>
+          <span class="pad-center">MOVE</span>
+        </div>
+      </div>
+      <div class="combat">
+        <button class="action block" data-action="block"><span>GUARD</span><b>▣</b></button>
+        <button class="action kick" data-action="kick"><span>KICK</span><b>➤</b></button>
+        <button class="action punch" data-action="punch"><span>PUNCH</span><b>✦</b></button>
+        <button class="action dodge" data-action="dodge"><span>DODGE</span><b>↝</b></button>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <span>3D MMA PROTOTYPE</span>
+      <span id="modeLabel">VS • LOCAL DEMO</span>
+      <button id="resetBtn">RESTART MATCH ↻</button>
+    </div>
+    <div id="pausePanel" class="modal hidden">
+      <div class="modal-card"><div class="eyebrow">MATCH PAUSED</div><h2>Take a breather.</h2><button id="resumeBtn" class="primary">RESUME</button><button id="modalResetBtn" class="secondary">RESTART MATCH</button></div>
+    </div>
+  </div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
